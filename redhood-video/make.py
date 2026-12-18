@@ -3,7 +3,7 @@ px=os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 s=json.load(open('script.json'))
 async def go():
     for i,x in enumerate(s):
-        await edge_tts.Communicate(re.sub(r'\*','',x['text']),'vi-VN-HoaiMyNeural',proxy=px).save(f'v{i}.mp3')
+        await edge_tts.Communicate(re.sub(r'\*','',x['text']),'vi-VN-HoaiMyNeural',rate='-14%',pitch='-18Hz',proxy=px).save(f'v{i}.mp3')
 asyncio.run(go())
 ds=[float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'v{i}.mp3'])) for i in range(len(s))]
 gap=.25;t=0;st=[]
