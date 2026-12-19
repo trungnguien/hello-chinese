@@ -35,6 +35,14 @@ for si,(sc,lab,card,chs) in enumerate(SCENES):
         d=0.55+0.32*words(c); CH.append((t,t+d,si,c)); t+=d
     SCENES[si]=(sc,lab,card,chs,st,t)
 TOTAL=t+1.2
+import os, json
+if os.environ.get("TIMINGS"):   # timings from tts.py (voice-synced)
+    _T=json.load(open(os.environ["TIMINGS"])); CH=[]
+    for si,sc in enumerate(_T["scenes"]):
+        k,lab,card,chs,_,_=SCENES[si]
+        SCENES[si]=(k,lab,card,chs,sc["start"],sc["end"] if si==len(SCENES)-1 else _T["scenes"][si+1]["start"])
+        for (a,b),c in zip(sc["chunks"],chs): CH.append((a,b,si,c))
+    TOTAL=_T["total"]
 def scene_at(tt):
     for i,sc in enumerate(SCENES):
         if tt<sc[5]: return i
